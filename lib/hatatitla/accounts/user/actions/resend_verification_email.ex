@@ -17,8 +17,8 @@ defmodule Hatatitla.Accounts.User.Actions.ResendVerificationEmail do
 
   alias Ash.Error.Changes.InvalidAttribute
   alias Hatatitla.Accounts.User
-  alias Hatatitla.Accounts.User.Senders.SendNewUserVerificationEmail
-  alias AshAuthentication.{AddOn.Verification, Info}
+  alias Hatatitla.Accounts.User.Senders.SendNewUserConfirmationEmail
+  alias AshAuthentication.{AddOn.Confirmation, Info}
 
   @doc """
   Executes the resend verification email action.
@@ -90,7 +90,7 @@ defmodule Hatatitla.Accounts.User.Actions.ResendVerificationEmail do
       |> Ash.Changeset.new()
       |> Ash.Changeset.for_update(:confirm, %{})
 
-    Verification.verification_token(
+    Confirmation.confirmation_token(
       strategy,
       changeset,
       user,
@@ -99,7 +99,7 @@ defmodule Hatatitla.Accounts.User.Actions.ResendVerificationEmail do
   end
 
   defp send_verification_email(user, token) do
-    SendNewUserVerificationEmail.send(user, token, [])
+    SendNewUserConfirmationEmail.send(user, token, [])
     :ok
   end
 
